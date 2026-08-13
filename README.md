@@ -64,3 +64,20 @@ Postiva'nın mimarisinde verilerin gizliliğini, bütünlüğünü ve erişim g�
 * **Yapay Zeka & Moderasyon:** HuggingFace Inference API (Toxic-BERT)
 * **Konteynerizasyon:** Docker & Portainer
 * **Arayüz & Tema:** Razor Views, ViewComponents, Custom CSS
+
+  --- Proje Görselleri
+  <img width="1364" height="886" alt="Ekran görüntüsü 2026-08-13 135108" src="https://github.com/user-attachments/assets/75873356-353c-4b34-94fd-37c427e490c1" />
+
+  <img width="1879" height="908" alt="Ekran görüntüsü 2026-08-13 140041" src="https://github.com/user-attachments/assets/3ec2cff2-a948-4787-80b8-32895bb8428b" />
+
+<img width="1896" height="896" alt="Ekran görüntüsü 2026-08-13 140319" src="https://github.com/user-attachments/assets/fd2d2ddb-283d-45e1-9d74-1a2498dc7308" />
+
+<img width="1889" height="892" alt="Ekran görüntüsü 2026-08-13 140428" src="https://github.com/user-attachments/assets/955cc12f-25b5-4f94-b2bd-bc1ca74fb5b8" />
+
+<img width="1876" height="899" alt="Ekran görüntüsü 2026-08-13 140907" src="https://github.com/user-attachments/assets/81cf4b36-561f-4cb1-9557-f71e9e8eeaab" />
+
+<img width="1878" height="908" alt="Ekran görüntüsü 2026-08-13 140354" src="https://github.com/user-attachments/assets/c159da1a-f354-4ed7-a932-2a8e0660f846" />
+
+<img width="1877" height="839" alt="Ekran görüntüsü 2026-08-13 140411" src="https://github.com/user-attachments/assets/1c1e8a6a-2fca-45af-b81b-9be809014643" />
+
+<img width="1893" height="907" alt="Ekran görüntüsü 2026-08-13 140438" src="https://github.com/user-attachments/assets/a92ed203-a9a2-4cbf-b1f9-28089d51ef80" />
