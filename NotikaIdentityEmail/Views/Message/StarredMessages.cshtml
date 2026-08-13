@@ -1,0 +1,67 @@
+﻿@using NotikaIdentityEmail.Models.MessageViewModels
+@model List<MessageWithSenderInfoViewModel>
+@{
+    ViewData["Title"] = "Yıldızlı Mesajlar";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="inbox-area">
+    <div class="container">
+        <div class="row">
+
+            @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                <div class="msg-page-header">
+                    <h2><i class="notika-icon notika-star"></i> Yıldızlı Mesajlar</h2>
+                    <input type="text" class="msg-search" id="msgSearch" placeholder="Mesajlarda ara..." onkeyup="filterMessages()" />
+                </div>
+
+                <div class="msg-list-card" id="msgListCard">
+                    @if (Model.Count == 0)
+                    {
+                        <div class="msg-empty-list">Henüz yıldızlı mesajın yok.</div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <div class="msg-row-wrap @(item.IsRead == "Okunmadı" ? "unread" : "")">
+                                <a href="/Message/ToggleStar/@item.MessageId?returnUrl=@Context.Request.Path"
+                                   class="msg-star @(item.IsStarred ? "starred" : "")" title="Yıldızı Kaldır">
+                                    <i class="notika-icon notika-star"></i>
+                                </a>
+                                <a href="/Message/MessageDetail/@item.MessageId" class="msg-row-link">
+                                    <div class="msg-row-avatar">@(item.SenderName?.Substring(0, 1))</div>
+                                    <div class="msg-row-main">
+                                        <div class="msg-row-top">
+                                            <span class="msg-row-sender">@item.SenderName @item.SenderSurname</span>
+                                            <span class="msg-row-date">@item.SendDate.ToString("dd MMM yyyy, HH:mm")</span>
+                                        </div>
+                                        <div class="msg-row-subject">@item.Subject</div>
+                                        <div class="msg-row-preview">@item.MessageDetail</div>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(item.CategoryName))
+                                    {
+                                        <span class="msg-cat-badge">@item.CategoryName</span>
+                                    }
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterMessages() {
+        var q = document.getElementById('msgSearch').value.toLowerCase();
+        var rows = document.querySelectorAll('#msgListCard .msg-row-wrap');
+        rows.forEach(function (row) {
+            row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+    }
+</script>

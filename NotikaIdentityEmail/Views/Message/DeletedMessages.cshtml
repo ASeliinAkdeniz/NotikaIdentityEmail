@@ -1,0 +1,66 @@
+﻿@using NotikaIdentityEmail.Models.MessageViewModels
+@model List<MessageWithSenderInfoViewModel>
+@{
+    ViewData["Title"] = "Silinenler";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="inbox-area">
+    <div class="container">
+        <div class="row">
+
+            @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                <div class="msg-page-header">
+                    <h2><i class="notika-icon notika-trash"></i> Silinenler</h2>
+                    <input type="text" class="msg-search" id="msgSearch" placeholder="Mesajlarda ara..." onkeyup="filterMessages()" />
+                </div>
+
+                <div class="msg-list-card" id="msgListCard">
+                    @if (Model.Count == 0)
+                    {
+                        <div class="msg-empty-list">Çöp kutusu boş.</div>
+                    }
+                    else
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <div class="msg-row trash-row">
+                                <div class="msg-row-avatar">@(item.SenderName?.Substring(0, 1))</div>
+                                <div class="msg-row-main">
+                                    <div class="msg-row-top">
+                                        <span class="msg-row-sender">@item.SenderName @item.SenderSurname</span>
+                                        <span class="msg-row-date">@item.SendDate.ToString("dd MMM yyyy, HH:mm")</span>
+                                    </div>
+                                    <div class="msg-row-subject">@item.Subject</div>
+                                    <div class="msg-row-preview">@item.MessageDetail</div>
+                                </div>
+                                <div class="trash-actions">
+                                    <a href="/Message/RestoreMessage/@item.MessageId" class="trash-btn restore" title="Geri Al">
+                                        <i class="notika-icon notika-refresh"></i> Geri Al
+                                    </a>
+                                    <a href="/Message/PermanentDelete/@item.MessageId" class="trash-btn perm"
+                                       onclick="return confirm('Bu mesaj kalıcı olarak silinecek. Emin misin?');" title="Kalıcı Sil">
+                                        <i class="notika-icon notika-trash"></i> Kalıcı Sil
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterMessages() {
+        var q = document.getElementById('msgSearch').value.toLowerCase();
+        var rows = document.querySelectorAll('#msgListCard .msg-row');
+        rows.forEach(function (row) {
+            row.style.display = row.innerText.toLowerCase().includes(q) ? '' : 'none';
+        });
+    }
+</script>

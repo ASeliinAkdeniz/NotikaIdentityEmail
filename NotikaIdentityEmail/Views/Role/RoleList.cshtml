@@ -1,0 +1,57 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<IdentityRole>
+@{
+    ViewData["Title"] = "Roller";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+    int count = 0;
+}
+
+<div class="admin-wrap">
+
+    <div class="admin-header">
+        <div>
+            <h2><i class="notika-icon notika-star"></i> Roller</h2>
+            <span>Sistem rollerini yönet</span>
+        </div>
+        <a href="/Role/CreateRole" class="admin-add-btn">
+            <i class="notika-icon notika-plus"></i> Yeni Rol
+        </a>
+    </div>
+
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Rol Adı</th>
+                    <th class="ta-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    count++;
+                    <tr>
+                        <td class="ta-muted">@count</td>
+                        <td>
+                            <div class="admin-cat-name">
+                                <span class="admin-cat-icon"><i class="notika-icon notika-star"></i></span>
+                                @item.Name
+                            </div>
+                        </td>
+                        <td class="ta-right">
+                            <a href="/Role/UpdateRole/@item.Id" class="admin-btn edit">
+                                <i class="notika-icon notika-edit"></i> Güncelle
+                            </a>
+                            <a href="/Role/DeleteRole/@item.Id" class="admin-btn delete"
+                               onclick="return confirm('Bu rolü silmek istediğine emin misin?');">
+                                <i class="notika-icon notika-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

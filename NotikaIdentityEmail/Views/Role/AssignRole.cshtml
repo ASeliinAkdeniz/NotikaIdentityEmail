@@ -1,0 +1,41 @@
+﻿@using NotikaIdentityEmail.Models.IdentityModels
+@model List<RoleAssignViewModel>
+@{
+    ViewData["Title"] = "Kullanıcıya Rol Ata";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="form-page-wrap">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2><i class="notika-icon notika-star"></i> Rol Atama</h2>
+            <span>Kullanıcının sahip olacağı rolleri seç</span>
+        </div>
+
+        <form method="post" class="app-form">
+            <div class="role-assign-list">
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <label class="role-assign-item">
+                        <input type="hidden" asp-for="@Model[i].RoleId" />
+                        <input type="hidden" asp-for="@Model[i].RoleName" />
+                        <input type="checkbox" asp-for="@Model[i].RoleExist" class="role-checkbox" />
+                        <span class="role-check-box"><i class="notika-icon notika-checked"></i></span>
+                        <span class="role-assign-name">
+                            <i class="notika-icon notika-star"></i> @Model[i].RoleName
+                        </span>
+                    </label>
+                }
+            </div>
+
+            <div class="app-actions">
+                <button type="submit" class="mail-btn mail-btn-primary">
+                    <i class="notika-icon notika-checked"></i> Değişiklikleri Kaydet
+                </button>
+                <a href="/Role/UserList" class="mail-btn mail-btn-light">
+                    <i class="notika-icon notika-left-arrow"></i> İptal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

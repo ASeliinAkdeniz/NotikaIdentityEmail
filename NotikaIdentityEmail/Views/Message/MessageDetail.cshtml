@@ -1,0 +1,92 @@
+﻿@model NotikaIdentityEmail.Models.MessageViewModels.MessageDetailViewModel
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+
+    var timeDiff = DateTime.Now - Model.SendDate;
+    string timeAgoText = timeDiff.TotalMinutes < 1 ? "Şimdi"
+        : timeDiff.TotalMinutes < 60 ? $"{(int)timeDiff.TotalMinutes} dakika önce"
+        : timeDiff.TotalHours < 24 ? $"{(int)timeDiff.TotalHours} saat önce"
+        : timeDiff.TotalDays < 7 ? $"{(int)timeDiff.TotalDays} gün önce"
+        : Model.SendDate.ToString("dd MMMM yyyy");
+}
+
+<div class="inbox-area">
+    <div class="container">
+        <div class="row">
+            @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+
+                <!-- MESAJ KARTI -->
+                <div class="mail-detail-card">
+                    <div class="mail-detail-inner">
+                        <div class="mail-detail-top">
+                            <div>
+                                <h2>@Model.Subject</h2>
+                                <div class="mail-detail-meta">
+                                    <i class="notika-icon notika-menus"></i>
+                                    @Model.SendDate.ToString("dd MMMM yyyy, HH:mm") · @timeAgoText
+                                </div>
+                            </div>
+                            <div class="mail-detail-top-actions">
+                                <a href="/Message/ToggleStar/@Model.MessageId?returnUrl=@Context.Request.Path"
+                                   class="mail-star-btn @(Model.IsStarred ? "starred" : "")" title="@(Model.IsStarred ? "Yıldızı Kaldır" : "Yıldızla")">
+                                    <i class="notika-icon notika-star"></i>
+                                </a>
+                                <span class="mail-detail-tag">Mesaj</span>
+                            </div>
+                        </div>
+
+                        <div class="mail-detail-body">@Model.MessageDetail</div>
+
+                        <div class="mail-detail-actions">
+                            <div class="mail-actions-left">
+                                <a href="/Message/ComposeMessage?receiver=@Model.ContactEmail" class="mail-btn mail-btn-primary">
+                                    <i class="notika-icon notika-next"></i> Yanıtla
+                                </a>
+                                <a href="/Message/DeleteMessage/@Model.MessageId" class="mail-btn mail-btn-danger"
+                                   onclick="return confirm('Bu mesajı silmek istediğine emin misin?');">
+                                    <i class="notika-icon notika-trash"></i> Sil
+                                </a>
+                            </div>
+                            <a href="/Message/Inbox" class="mail-btn mail-btn-light">
+                                <i class="notika-icon notika-left-arrow"></i> Geri Dön
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- YATAY KİŞİ KARTI -->
+                <div class="contact-bar">
+                    @if (!string.IsNullOrEmpty(Model.ContactImageUrl))
+                    {
+                        <img src="@Model.ContactImageUrl" class="contact-bar-avatar" alt="pp" />
+                    }
+                    else
+                    {
+                        <span class="contact-bar-avatar-fallback">@(Model.ContactName?.Substring(0, 1))@(Model.ContactSurname?.Substring(0, 1))</span>
+                    }
+                    <div class="contact-bar-info">
+                        <div class="contact-bar-name">@Model.ContactName @Model.ContactSurname</div>
+                        <div class="contact-bar-email"><i class="notika-icon notika-mail"></i> @Model.ContactEmail</div>
+                    </div>
+                    <div class="contact-bar-stats">
+                        <div class="cb-stat">
+                            <div class="cb-num"><i class="notika-icon notika-chat"></i> @Model.MessageCountWithContact</div>
+                            <div class="cb-label">Mesajlaşma</div>
+                        </div>
+                        <div class="cb-stat">
+                            <div class="cb-num"><i class="notika-icon notika-map"></i></div>
+                            <div class="cb-label">@(string.IsNullOrEmpty(Model.ContactCity) ? "—" : Model.ContactCity)</div>
+                        </div>
+                    </div>
+                    <a href="/Message/ComposeMessage?receiver=@Model.ContactEmail" class="contact-bar-btn">
+                        <i class="notika-icon notika-right-arrow"></i> Mesaj Gönder
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

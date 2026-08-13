@@ -1,0 +1,76 @@
+﻿@model NotikaIdentityEmail.Models.IdentityModels.UserEditViewModel
+@{
+    ViewData["Title"] = "Profili Düzenle";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="form-page-wrap" style="max-width:760px;">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2><i class="notika-icon notika-edit"></i> Profili Düzenle</h2>
+            <span>Kişisel bilgilerini güncelle</span>
+        </div>
+
+        <form method="post" class="app-form">
+
+            <!-- Avatar önizleme -->
+            <div class="profile-avatar-preview">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="pp" />
+                }
+                else
+                {
+                    <span>@(Model.Name?.Substring(0, 1))@(Model.Surname?.Substring(0, 1))</span>
+                }
+            </div>
+
+            <div class="app-row">
+                <div class="app-field">
+                    <label>Ad</label>
+                    <input type="text" asp-for="Name" placeholder="Adınız" />
+                </div>
+                <div class="app-field">
+                    <label>Soyad</label>
+                    <input type="text" asp-for="Surname" placeholder="Soyadınız" />
+                </div>
+            </div>
+
+            <div class="app-row">
+                <div class="app-field">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" asp-for="UserName" placeholder="Kullanıcı adınız" />
+                </div>
+                <div class="app-field">
+                    <label>E-posta</label>
+                    <input type="email" asp-for="Email" placeholder="ornek@email.com" />
+                </div>
+            </div>
+
+            <div class="app-row">
+                <div class="app-field">
+                    <label>Şehir</label>
+                    <input type="text" asp-for="City" placeholder="Şehriniz" />
+                </div>
+                <div class="app-field">
+                    <label>Telefon</label>
+                    <input type="text" asp-for="PhoneNumber" placeholder="Telefon numaranız" />
+                </div>
+            </div>
+
+            <div class="app-field">
+                <label>Profil Fotoğrafı (URL)</label>
+                <input type="text" asp-for="ImageUrl" placeholder="https://..." />
+                <span class="app-hint">Fotoğrafınızın internet adresini yapıştırın. Boş bırakabilirsiniz.</span>
+            </div>
+            <div class="app-actions">
+                <button type="submit" class="mail-btn mail-btn-primary">
+                    <i class="notika-icon notika-checked"></i> Bilgileri Güncelle
+                </button>
+                <a href="/Dashboard/Index" class="mail-btn mail-btn-light">
+                    <i class="notika-icon notika-left-arrow"></i> İptal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

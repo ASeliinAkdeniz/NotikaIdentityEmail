@@ -1,0 +1,313 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model NotikaIdentityEmail.Models.NavbarViewModel
+
+<style>
+    /* ── SABİT MODERN NAVBAR ── */
+    .top-navbar {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: var(--brand-gradient);
+        box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+        padding: 0 25px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 65px;
+    }
+
+        .top-navbar .brand {
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-decoration: none;
+        }
+
+        .top-navbar .nav-links {
+            display: flex;
+            gap: 6px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+            .top-navbar .nav-links a {
+                color: #eafffe;
+                text-decoration: none;
+                padding: 9px 16px;
+                border-radius: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                transition: all 0.2s;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+            }
+
+                .top-navbar .nav-links a:hover {
+                    background: rgba(255,255,255,0.18);
+                    transform: translateY(-1px);
+                }
+
+                .top-navbar .nav-links a i {
+                    font-size: 16px;
+                }
+
+                .top-navbar .nav-links a.admin-link {
+                    color: #ffe08a;
+                }
+
+    /* Kullanıcı kartı (sağ taraf) */
+    .user-card {
+        position: relative;
+    }
+
+    .user-card-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: rgba(255,255,255,0.15);
+        border: none;
+        border-radius: 30px;
+        padding: 6px 14px 6px 6px;
+        cursor: pointer;
+        color: #fff;
+        transition: background 0.2s;
+    }
+
+        .user-card-btn:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        .user-card-btn img, .user-card-btn .avatar-fallback {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+            background: #007d84;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 15px;
+        }
+
+        .user-card-btn .u-name {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.1;
+            text-align: left;
+        }
+
+        .user-card-btn .u-role {
+            font-size: 11px;
+            opacity: 0.85;
+        }
+
+    /* Açılır profil menüsü */
+    .user-dropdown {
+        position: absolute;
+        right: 0;
+        top: 56px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+        min-width: 210px;
+        overflow: hidden;
+        display: none;
+        z-index: 1001;
+    }
+
+        .user-dropdown.show {
+            display: block;
+        }
+
+        .user-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.15s;
+        }
+
+            .user-dropdown a:hover {
+                background: #f2fbfb;
+                color: #00919a;
+            }
+
+            .user-dropdown a.logout {
+                color: #e74c3c;
+                border-top: 1px solid #eee;
+            }
+
+                .user-dropdown a.logout:hover {
+                    background: #fdecea;
+                }
+    /* Navbar sağ ikonlar (mesaj / bildirim) */
+    .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-right: 12px;
+    }
+
+        .nav-icons .icon-btn {
+            position: relative;
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+            .nav-icons .icon-btn:hover {
+                background: rgba(255,255,255,0.3);
+            }
+
+        .nav-icons .badge-count {
+            position: absolute;
+            top: -3px;
+            right: -3px;
+            background: #e74c3c;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 4px;
+        }
+
+    .navbar-right {
+        display: flex;
+        align-items: center;
+    }
+</style>
+
+<div class="top-navbar">
+
+    <!-- SOL: Marka -->
+    <a href="/Dashboard/Index" class="brand">POSTIVA</a>
+    <!-- ORTA: Ana araçlar -->
+    <ul class="nav-links">
+        <li><a href="/Dashboard/Index"><i class="notika-icon notika-house"></i> Ana Sayfa</a></li>
+        <li><a href="/Message/Inbox"><i class="notika-icon notika-mail"></i> Mesajlar</a></li>
+        <li><a href="/Message/ComposeMessage"><i class="notika-icon notika-edit"></i> Yeni Mesaj</a></li>
+        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+        {
+            <!-- Admin: Forum dropdown'lı -->
+            <li class="nav-dropdown-wrap" style="position:relative;">
+                <a href="#"
+                   onclick="event.preventDefault(); event.stopPropagation(); toggleDropdown('forumDropdown');">
+                    <i class="notika-icon notika-chat"></i> Forum ▾
+                </a>
+                <div class="nav-dropdown" id="forumDropdown">
+                    <a href="/Comment/UserComment"><i class="notika-icon notika-chat"></i> Foruma Git</a>
+                    <a href="/Comment/UserCommentList"><i class="notika-icon notika-check"></i> Yorumları Onayla</a>
+                </div>
+            </li>
+        }
+        else
+        {
+            <!-- Normal kullanıcı: düz link -->
+            <li><a href="/Comment/UserComment"><i class="notika-icon notika-chat"></i> Forum</a></li>
+        }
+
+        @if (User.IsInRole("Admin") || User.IsInRole("SuperAdmin"))
+        {
+            <li><a href="/Category/CategoryList" class="admin-link"><i class="notika-icon notika-menus"></i> Kategoriler</a></li>
+            <li><a href="/Role/UserList" class="admin-link"><i class="notika-icon notika-windows"></i> Kullanıcılar</a></li>
+        }
+        @if (User.IsInRole("SuperAdmin"))
+        {
+            <li><a href="/Role/RoleList" class="admin-link"><i class="notika-icon notika-star"></i> Roller</a></li>
+        }
+    </ul>
+
+    <!-- SAĞ: İkonlar + Kullanıcı kartı -->
+    <div class="navbar-right">
+
+        <!-- Bildirim / mesaj ikonları -->
+        <div class="nav-icons">
+            <div class="icon-btn-wrap" style="position:relative;">
+                <a href="#" class="icon-btn" title="Mesajlar"
+                   onclick="event.preventDefault(); event.stopPropagation(); toggleDropdown('msgDropdown');">
+                    <i class="notika-icon notika-mail"></i>
+                    <span class="badge-count">@Model.UnreadMessageCount</span>
+                </a>
+                @await Component.InvokeAsync("_MessageListOnNavbarHeaderComponentPartial")
+            </div>
+            <div class="icon-btn-wrap" style="position:relative;">
+                <a href="#" class="icon-btn" title="Bildirimler"
+                   onclick="event.preventDefault(); event.stopPropagation(); toggleDropdown('notifDropdown');">
+                    <i class="notika-icon notika-alarm"></i>
+                    <span class="badge-count">@Model.NotificationCount</span>
+                </a>
+                @await Component.InvokeAsync("_NotificationListOnNavbarComponentPartial")
+            </div>
+        </div>
+
+        <!-- Kullanıcı kartı -->
+        <div class="user-card">
+            <button class="user-card-btn" onclick="event.stopPropagation(); toggleDropdown('userDropdown');">
+                @if (Model?.User != null && !string.IsNullOrEmpty(Model.User.ImageUrl))
+                {
+                    <img src="@Model.User.ImageUrl" alt="pp" />
+                }
+                else
+                {
+                    <span class="avatar-fallback">@(Model?.User?.Name?.Substring(0, 1))@(Model?.User?.Surname?.Substring(0, 1))</span>
+                }
+                <span>
+                    <div class="u-name">@Model?.User?.Name @Model?.User?.Surname</div>
+                    <div class="u-role">@Model?.User?.UserName</div>
+                </span>
+            </button>
+
+            <div class="user-dropdown" id="userDropdown">
+                <a href="/Profile/EditProfile"><i class="notika-icon notika-edit"></i> Profilim</a>
+                <a href="/PasswordChange/ChangePassword"><i class="notika-icon notika-settings"></i> Şifre Değiştir</a>
+                <a href="/Login/LogOut" class="logout"><i class="notika-icon notika-support"></i> Çıkış Yap</a>
+            </div>
+        </div>
+    </div>
+   </div>
+<script>
+    function toggleDropdown(id) {
+        var target = document.getElementById(id);
+        var isOpen = target.classList.contains('show');
+
+        document.getElementById('userDropdown')?.classList.remove('show');
+        document.getElementById('msgDropdown')?.classList.remove('show');
+        document.getElementById('notifDropdown')?.classList.remove('show');
+        document.getElementById('rolesDropdown')?.classList.remove('show');
+        document.getElementById('forumDropdown')?.classList.remove('show');
+
+        if (!isOpen) {
+            target.classList.add('show');
+        }
+    }
+
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.icon-btn-wrap') && !e.target.closest('.user-card') && !e.target.closest('.nav-dropdown-wrap')) {
+            document.getElementById('userDropdown')?.classList.remove('show');
+            document.getElementById('msgDropdown')?.classList.remove('show');
+            document.getElementById('notifDropdown')?.classList.remove('show');
+            document.getElementById('rolesDropdown')?.classList.remove('show');
+            document.getElementById('forumDropdown')?.classList.remove('show');
+        }
+    });
+</script>

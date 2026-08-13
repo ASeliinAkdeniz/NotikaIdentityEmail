@@ -1,0 +1,71 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<Category>
+@{
+    ViewData["Title"] = "Kategoriler";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+    int count = 0;
+}
+
+<div class="admin-wrap">
+
+    <div class="admin-header">
+        <div>
+            <h2><i class="notika-icon notika-menus"></i> Kategoriler</h2>
+            <span>Mesaj kategorilerini yönet</span>
+        </div>
+        <a href="/Category/CreateCategory" class="admin-add-btn">
+            <i class="notika-icon notika-plus"></i> Yeni Kategori
+        </a>
+    </div>
+
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Kategori</th>
+                    <th>Durum</th>
+                    <th class="ta-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    count++;
+                    <tr>
+                        <td class="ta-muted">@count</td>
+                        <td>
+                            <div class="admin-cat-name">
+                                @if (!string.IsNullOrEmpty(item.CategoryIconUrl))
+                                {
+                                    <span class="admin-cat-icon"><i class="@item.CategoryIconUrl"></i></span>
+                                }
+                                @item.CategoryName
+                            </div>
+                        </td>
+                        <td>
+                            @if (item.CategoryStatus)
+                            {
+                                <span class="admin-badge badge-green">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="admin-badge badge-red">Pasif</span>
+                            }
+                        </td>
+                        <td class="ta-right">
+                            <a href="/Category/UpdateCategory/@item.CategoryID" class="admin-btn edit">
+                                <i class="notika-icon notika-edit"></i> Güncelle
+                            </a>
+                            <a href="/Category/DeleteCategory/@item.CategoryID" class="admin-btn delete"
+                               onclick="return confirm('Bu kategoriyi silmek istediğine emin misin?');">
+                                <i class="notika-icon notika-trash"></i> Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

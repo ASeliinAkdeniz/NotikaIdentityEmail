@@ -1,0 +1,63 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<Comment>
+@{
+    ViewData["Title"] = "Yorum Onaylama";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+    int count = 0;
+}
+
+<div class="clist-wrap">
+
+    <div class="clist-header">
+        <h2><i class="notika-icon notika-chat"></i> Yorum Onaylama</h2>
+        <span>Topluluk yorumlarını yönet ve onayla</span>
+    </div>
+
+    <div class="clist-card">
+        @if (Model.Count == 0)
+        {
+            <div class="clist-empty">Yorum yok.</div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                count++;
+                <div class="clist-row">
+                    <div class="clist-avatar">@(item.AppUser?.Name?.Substring(0, 1))</div>
+
+                    <div class="clist-main">
+                        <div class="clist-top">
+                            <span class="clist-author">@item.AppUser?.Name @item.AppUser?.Surname</span>
+                            @{
+                                string badgeClass = item.CommentStatus switch
+                                {
+                                    "Onaylandı" => "badge-green",
+                                    "Onay Bekliyor" => "badge-yellow",
+                                    _ => "badge-red"
+                                };
+                            }
+                            <span class="clist-badge @badgeClass">@item.CommentStatus</span>
+                        </div>
+                        <div class="clist-text">@item.CommentDetail</div>
+                        <div class="clist-date">@item.CommentDate.ToString("dd MMMM yyyy, HH:mm")</div>
+                    </div>
+
+                    <div class="clist-actions">
+                        <a href="/Comment/CommentStatusChangeToAcctive/@item.CommentId" class="clist-btn approve" title="Onayla">
+                            <i class="notika-icon notika-checked"></i> Onayla
+                        </a>
+                        <a href="/Comment/CommentStatusChangeToPassive/@item.CommentId" class="clist-btn passive" title="Pasif Yap">
+                            <i class="notika-icon notika-close"></i> Pasif
+                        </a>
+                        <a href="/Comment/DeleteComment/@item.CommentId" class="clist-btn delete"
+                           onclick="return confirm('Bu yorumu silmek istediğine emin misin?');" title="Sil">
+                            <i class="notika-icon notika-trash"></i> Sil
+                        </a>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+</div>

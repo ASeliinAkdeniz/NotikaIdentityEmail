@@ -1,0 +1,93 @@
+﻿@model List<NotikaIdentityEmail.Models.IdentityModels.UserWithRolesViewModel>
+@{
+    ViewData["Title"] = "Kullanıcı Yönetimi";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+    int count = 0;
+}
+
+<div class="admin-wrap">
+
+    <div class="admin-header">
+        <div>
+            <h2><i class="notika-icon notika-windows"></i> Kullanıcı Yönetimi</h2>
+            <span>Kullanıcıları, rollerini ve durumlarını yönet</span>
+        </div>
+    </div>
+
+    <div class="admin-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Kullanıcı</th>
+                    <th>Roller</th>
+                    <th>Durum</th>
+                    <th class="ta-right">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    count++;
+                    <tr>
+                        <td class="ta-muted">@count</td>
+                        <td>
+                            <div class="admin-user-cell">
+                                <span class="admin-user-avatar">@(item.User.Name?.Substring(0, 1))@(item.User.Surname?.Substring(0, 1))</span>
+                                <div>
+                                    <div class="admin-user-name">@item.User.Name @item.User.Surname</div>
+                                    <div class="admin-user-sub">@item.User.Email</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            @if (item.Roles.Count == 0)
+                            {
+                                <span class="admin-badge badge-gray">Rol yok</span>
+                            }
+                            else
+                            {
+                                @foreach (var role in item.Roles)
+                                {
+                                    <span class="admin-badge badge-orange">@role</span>
+                                }
+                            }
+                        </td>
+                        <td>
+                            @if (item.User.IsActive)
+                            {
+                                <span class="admin-badge badge-green">Aktif</span>
+                            }
+                            else
+                            {
+                                <span class="admin-badge badge-red">Pasif</span>
+                            }
+                        </td>
+                        <td class="ta-right">
+                            @if (User.IsInRole("SuperAdmin"))
+                            {
+                                <a href="/Role/AssignRole/@item.User.Id" class="admin-btn edit">
+                                    <i class="notika-icon notika-star"></i> Rol Ata
+                                </a>
+                            }
+                            @if (item.User.IsActive)
+                            {
+                                <a href="/User/DeactivateUserCount/@item.User.Id" class="admin-btn passive"
+                                   onclick="return confirm('Bu kullanıcıyı pasif yapmak istediğine emin misin?');">
+                                    <i class="notika-icon notika-close"></i> Pasif
+                                </a>
+                            }
+                            else
+                            {
+                                <a href="/User/ActivateUserCount/@item.User.Id" class="admin-btn activate">
+                                    <i class="notika-icon notika-checked"></i> Aktif
+                                </a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

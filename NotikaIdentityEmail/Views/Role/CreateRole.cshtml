@@ -1,0 +1,32 @@
+﻿@using NotikaIdentityEmail.Models.IdentityModels
+@model CreateRoleViewModel
+@{
+    ViewData["Title"] = "Yeni Rol";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="form-page-wrap">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2><i class="notika-icon notika-plus"></i> Yeni Rol</h2>
+            <span>Oluşturmak istediğin rolün adını gir</span>
+        </div>
+
+        <form method="post" class="app-form">
+            <div class="app-field">
+                <label>Rol Adı</label>
+                <input type="text" asp-for="RoleName" placeholder="Örn: Editör, Moderatör..." />
+                <span asp-validation-for="RoleName" class="app-error"></span>
+            </div>
+
+            <div class="app-actions">
+                <button type="submit" class="mail-btn mail-btn-primary">
+                    <i class="notika-icon notika-checked"></i> Rolü Oluştur
+                </button>
+                <a href="/Role/RoleList" class="mail-btn mail-btn-light">
+                    <i class="notika-icon notika-left-arrow"></i> İptal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

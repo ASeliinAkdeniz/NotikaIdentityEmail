@@ -1,0 +1,44 @@
+﻿@using NotikaIdentityEmail.Models
+@model NotificationNavbarViewModel
+
+<div class="notif-dropdown" id="notifDropdown">
+    <div class="notif-header">
+        <span>@(Model.IsAdmin ? "Onay Bekleyen Yorumlar" : "Son Yorumlar")</span>
+        @if (Model.IsAdmin)
+        {
+            <a href="/Comment/UserCommentList" class="notif-list-link">Listeye Git</a>
+        }
+    </div>
+
+    <div class="notif-list">
+        @if (Model.Comments.Count == 0)
+        {
+            <div class="notif-empty">
+                @(Model.IsAdmin ? "Onay bekleyen yorum yok." : "Henüz yorum yok.")
+            </div>
+        }
+        else
+        {
+            @foreach (var item in Model.Comments)
+            {
+                <div class="notif-item">
+                    <div class="notif-avatar">@(item.AppUser?.Name?.Substring(0, 1))</div>
+                    <div class="notif-content">
+                        <div class="notif-name">@item.AppUser?.Name @item.AppUser?.Surname</div>
+                        <div class="notif-text">@item.CommentDetail</div>
+                        <div class="notif-date">@item.CommentDate.ToString("dd MMM, HH:mm")</div>
+                    </div>
+                    @if (Model.IsAdmin)
+                    {
+                        <a href="/Comment/CommentStatusChangeToAcctive/@item.CommentId?returnUrl=@Context.Request.Path" class="notif-approve">Onayla</a>
+                    }
+                </div>
+            }
+        }
+    </div>
+
+    @if (!Model.IsAdmin)
+    {
+        <a href="/Comment/UserComment" class="notif-footer">Foruma Git</a>
+    }
+</div>

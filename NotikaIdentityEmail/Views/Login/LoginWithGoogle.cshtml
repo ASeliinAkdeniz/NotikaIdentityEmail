@@ -1,0 +1,31 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Google ile Giriş</title>
+    <link rel="stylesheet" href="/css/notika-custom.css" />
+    <link rel="stylesheet" href="/notika-master/notika/green-horizotal/css/notika-custom-icon.css" />
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-icon"><i class="notika-icon notika-support"></i></div>
+            <h2 class="auth-title">Google ile Giriş</h2>
+            <p class="auth-sub">Google hesabınla hızlıca giriş yap.</p>
+
+            <form method="post" asp-controller="Login" asp-action="ExternalLogin" class="auth-form">
+                <input type="hidden" name="provider" value="Google" />
+                <button type="submit" class="auth-google" style="cursor:pointer; border-width:1.5px;">
+                    <img src="https://www.google.com/favicon.ico" alt="G" /> Google ile Devam Et
+                </button>
+            </form>
+
+            <a href="/Login/UserLogin" class="auth-link">← Girişe Dön</a>
+        </div>
+    </div>
+</body>
+</html>

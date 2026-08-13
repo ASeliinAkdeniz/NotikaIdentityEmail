@@ -1,0 +1,38 @@
+﻿@model Category
+@{
+    ViewData["Title"] = "Kategori Güncelle";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="form-page-wrap">
+    <div class="form-card">
+        <div class="form-card-header">
+            <h2><i class="notika-icon notika-edit"></i> Kategori Güncelle</h2>
+            <span>Kategori bilgilerini düzenle</span>
+        </div>
+
+        <form method="post" class="app-form">
+            <input type="hidden" asp-for="CategoryID" />
+
+            <div class="app-field">
+                <label>Kategori Adı</label>
+                <input type="text" asp-for="CategoryName" placeholder="Örn: Eğitim, Finans, Sosyal..." />
+            </div>
+
+            <div class="app-field">
+                <label>Kategori İkonu</label>
+                <input type="text" asp-for="CategoryIconUrl" placeholder="notika-icon notika-mail" />
+                <span class="app-hint">Notika ikon sınıfı yazın (örn: <code>notika-icon notika-mail</code>). Boş bırakabilirsiniz.</span>
+            </div>
+
+            <div class="app-actions">
+                <button type="submit" class="mail-btn mail-btn-primary">
+                    <i class="notika-icon notika-checked"></i> Değişiklikleri Kaydet
+                </button>
+                <a href="/Category/CategoryList" class="mail-btn mail-btn-light">
+                    <i class="notika-icon notika-left-arrow"></i> İptal
+                </a>
+            </div>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,11 @@
+﻿@model List<Category>
+<ul class="msg-side-nav">
+    @foreach (var item in Model)
+    {
+        <li>
+            <a href="/Message/GetMessageListByCategory/@item.CategoryID">
+                <span><i class="@item.CategoryIconUrl"></i> @item.CategoryName</span>
+            </a>
+        </li>
+    }
+</ul>

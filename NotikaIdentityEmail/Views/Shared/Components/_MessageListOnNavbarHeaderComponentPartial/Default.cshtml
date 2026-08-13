@@ -1,0 +1,43 @@
+@using NotikaIdentityEmail.Models.MessageViewModels
+@model List<MessageListWithUsersInfoViewModel>
+
+<div class="msg-dropdown" id="msgDropdown">
+    <div class="msg-dropdown-header">
+        <span>Mesajlar</span>
+        <span class="msg-unread-badge">@Model.Count(x => !x.IsRead) okunmamış</span>
+    </div>
+    <div class="msg-list">
+        @if (Model.Count == 0)
+        {
+            <div class="msg-empty">Henüz mesajın yok.</div>
+        }
+        else
+        {
+            @foreach (var item in Model)
+            {
+                <a href="/Message/MessageDetail/@item.MessageId" class="msg-item @(item.IsRead ? "" : "unread")">
+                    <div class="msg-avatar">
+                        @if (!string.IsNullOrEmpty(item.ProfileImageUrl))
+                        {
+                            <img src="@item.ProfileImageUrl" alt="" />
+                        }
+                        else
+                        {
+                            <span>@(item.FullName?.Substring(0, 1))</span>
+                        }
+                    </div>
+                    <div class="msg-content">
+                        <div class="msg-sender">@item.FullName</div>
+                        <div class="msg-preview">@item.MessageDetail</div>
+                        <div class="msg-date">@item.SendDate.ToString("dd MMM, HH:mm")</div>
+                    </div>
+                    @if (!item.IsRead)
+                    {
+                        <span class="msg-dot"></span>
+                    }
+                </a>
+            }
+        }
+    </div>
+    <a href="/Message/Inbox" class="msg-footer">Tümünü Gör</a>
+</div>

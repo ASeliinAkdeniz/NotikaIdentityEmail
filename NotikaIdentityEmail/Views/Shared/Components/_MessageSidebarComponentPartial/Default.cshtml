@@ -1,0 +1,66 @@
+﻿@{
+    var path = Context.Request.Path.Value ?? "";
+    bool isInbox = path.Contains("Inbox", System.StringComparison.OrdinalIgnoreCase);
+    bool isSent = path.Contains("Sendbox", System.StringComparison.OrdinalIgnoreCase);
+    bool isTrash = path.Contains("DeletedMessages", System.StringComparison.OrdinalIgnoreCase);
+    bool isStarred = path.Contains("StarredMessages", System.StringComparison.OrdinalIgnoreCase);
+    bool isCompose = path.Contains("ComposeMessage", System.StringComparison.OrdinalIgnoreCase);
+}
+
+<div class="col-lg-3 col-md-3 col-sm-3 col-xs-12">
+    <div class="msg-sidebar">
+
+        <!-- Yeni Mesaj butonu -->
+        <a href="/Message/ComposeMessage" class="msg-compose-btn">
+            <i class="notika-icon notika-edit"></i> Yeni Mesaj
+        </a>
+
+        <!-- Menü -->
+        <ul class="msg-side-nav">
+            <li>
+                <a href="/Message/Inbox" class="@(isInbox ? "active" : "")">
+                    <span><i class="notika-icon notika-mail"></i> Gelen Kutusu</span>
+                    <span class="msg-side-count">@ViewBag.receiveMessageCount</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Message/Sendbox" class="@(isSent ? "active" : "")">
+                    <span><i class="notika-icon notika-sent"></i> Giden Kutusu</span>
+                    <span class="msg-side-count">@ViewBag.sendMessageCount</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Message/StarredMessages" class="@(isStarred ? "active" : "")">
+                    <span><i class="notika-icon notika-star"></i> Yıldızlılar</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Message/DeletedMessages" class="@(isTrash ? "active" : "")">
+                    <span><i class="notika-icon notika-trash"></i> Silinenler</span>
+                    <span class="msg-side-count">@ViewBag.deletedMessageCount</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="msg-side-divider"></div>
+        <div class="msg-side-label">Kategoriler</div>
+        @await Component.InvokeAsync("_MessageCategoryListSideBarComponentPartial")
+
+        <div class="msg-side-divider"></div>
+
+        <!-- Kısayollar -->
+        <ul class="msg-side-nav">
+            <li>
+                <a href="/Comment/UserComment">
+                    <span><i class="notika-icon notika-success"></i> Forum</span>
+                </a>
+            </li>
+            <li>
+                <a href="/Dashboard/Index">
+                    <span><i class="notika-icon notika-house"></i> Ana Sayfa</span>
+                </a>
+            </li>
+        </ul>
+
+    </div>
+</div>

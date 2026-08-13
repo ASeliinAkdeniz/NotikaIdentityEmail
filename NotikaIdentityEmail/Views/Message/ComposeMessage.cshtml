@@ -1,0 +1,59 @@
+﻿@model NotikaIdentityEmail.Models.MessageViewModels.ComposeMessageViewModel
+@{
+    ViewData["Title"] = "Yeni Mesaj";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="inbox-area">
+    <div class="container">
+        <div class="row">
+
+            @await Component.InvokeAsync("_MessageSidebarComponentPartial")
+
+            <div class="col-lg-9 col-md-9 col-sm-9 col-xs-12">
+                <div class="compose-card">
+                    <div class="compose-header">
+                        <h2><i class="notika-icon notika-edit"></i> Yeni Mesaj</h2>
+                        <span>Yeni bir mesaj oluştur ve gönder</span>
+                    </div>
+
+                    <form method="post" class="compose-form">
+                        <div class="compose-field">
+                            <label>Alıcı E-posta</label>
+                            <input type="email" asp-for="ReceiverMail" placeholder="ornek@email.com" />
+                            <span asp-validation-for="ReceiverMail" class="compose-error"></span>
+                        </div>
+
+                        <div class="compose-row">
+                            <div class="compose-field">
+                                <label>Kategori</label>
+                                <select asp-for="CategoryID" asp-items="ViewBag.v">
+                                    <option value="">-- Kategori Seçiniz --</option>
+                                </select>
+                            </div>
+                            <div class="compose-field">
+                                <label>Konu</label>
+                                <input type="text" asp-for="Subject" placeholder="Mesaj konusu" />
+                            </div>
+                        </div>
+
+                        <div class="compose-field">
+                            <label>Mesaj</label>
+                            <textarea asp-for="MessageDetail" rows="9" placeholder="Mesajınızı buraya yazabilirsiniz..."></textarea>
+                        </div>
+
+                        <div class="compose-actions">
+                            <button type="submit" class="mail-btn mail-btn-primary">
+                                <i class="notika-icon notika-next"></i> Mesajı Gönder
+                            </button>
+                            <a href="/Message/Inbox" class="mail-btn mail-btn-light">
+                                <i class="notika-icon notika-left-arrow"></i> İptal
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

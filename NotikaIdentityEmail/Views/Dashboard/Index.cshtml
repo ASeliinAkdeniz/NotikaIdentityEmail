@@ -1,0 +1,124 @@
+﻿@model NotikaIdentityEmail.Models.DashboardModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="dash-wrap">
+
+    <!-- PROFİL KARTI -->
+    <div class="dash-profile">
+        <div class="dash-profile-banner"></div>
+        <div class="dash-profile-body">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="dash-avatar" alt="pp" />
+            }
+            else
+            {
+                <span class="dash-avatar-fallback">@(Model.Name?.Substring(0, 1))@(Model.Surname?.Substring(0, 1))</span>
+            }
+            <div class="dash-profile-text">
+                <div class="dash-name">@Model.Name @Model.Surname</div>
+                <div class="dash-username">@@@Model.UserName</div>
+                <div class="dash-meta">
+                    <span><i class="notika-icon notika-mail"></i>@Model.Email</span>
+                    <span><i class="notika-icon notika-map"></i>@(string.IsNullOrEmpty(Model.City) ? "Şehir yok" : Model.City)</span>
+                    <span><i class="notika-icon notika-support"></i>@(string.IsNullOrEmpty(Model.PhoneNumber) ? "Telefon yok" : Model.PhoneNumber)</span>
+                </div>
+            </div>
+            <a href="/Profile/EditProfile" class="dash-edit-btn">
+                <i class="notika-icon notika-edit"></i> Profili Güncelle
+            </a>
+        </div>
+    </div>
+
+    <!-- YÖNETİM İSTATİSTİKLERİ -->
+    @if (Model.IsAdminView)
+    {
+        <div class="dash-section-title admin"><i class="notika-icon notika-settings"></i> Yönetim İstatistikleri</div>
+        <div class="dash-stats">
+            <a href="/User/UserList" class="dash-stat">
+                <div class="dash-stat-icon ic-orange"><i class="notika-icon notika-windows"></i></div>
+                <div class="dash-stat-info"><div class="label">Toplam Kullanıcı</div><div class="num">@Model.TotalUsers</div></div>
+            </a>
+            <a href="/User/UserList" class="dash-stat">
+                <div class="dash-stat-icon ic-green"><i class="notika-icon notika-checked"></i></div>
+                <div class="dash-stat-info"><div class="label">Aktif Kullanıcı</div><div class="num">@Model.ActiveUsers</div></div>
+            </a>
+            <a href="/User/UserList" class="dash-stat">
+                <div class="dash-stat-icon ic-red"><i class="notika-icon notika-close"></i></div>
+                <div class="dash-stat-info"><div class="label">Pasif Kullanıcı</div><div class="num">@Model.PassiveUsers</div></div>
+            </a>
+            <a href="/Message/Inbox" class="dash-stat">
+                <div class="dash-stat-icon ic-blue"><i class="notika-icon notika-mail"></i></div>
+                <div class="dash-stat-info"><div class="label">Toplam Mesaj</div><div class="num">@Model.TotalMessages</div></div>
+            </a>
+            <a href="/Category/CategoryList" class="dash-stat">
+                <div class="dash-stat-icon ic-purple"><i class="notika-icon notika-menus"></i></div>
+                <div class="dash-stat-info"><div class="label">Toplam Kategori</div><div class="num">@Model.TotalCategories</div></div>
+            </a>
+            <a href="/Comment/UserCommentList" class="dash-stat">
+                <div class="dash-stat-icon ic-coral"><i class="notika-icon notika-chat"></i></div>
+                <div class="dash-stat-info"><div class="label">Onay Bekleyen Yorum</div><div class="num">@Model.PendingCommentCount</div></div>
+            </a>
+        </div>
+    }
+
+    <!-- MESAJ İSTATİSTİKLERİ -->
+    <div class="dash-section-title"><i class="notika-icon notika-mail"></i> Mesaj Özetin</div>
+    <div class="dash-stats">
+        <a href="/Message/Inbox" class="dash-stat">
+            <div class="dash-stat-icon ic-coral"><i class="notika-icon notika-mail"></i></div>
+            <div class="dash-stat-info"><div class="label">Okunmamış Mesaj</div><div class="num">@Model.UnreadMessageCount</div></div>
+        </a>
+        <a href="/Message/Inbox" class="dash-stat">
+            <div class="dash-stat-icon ic-orange"><i class="notika-icon notika-menus"></i></div>
+            <div class="dash-stat-info"><div class="label">Toplam Gelen</div><div class="num">@Model.InboxMessageCount</div></div>
+        </a>
+        <a href="/Message/Sendbox" class="dash-stat">
+            <div class="dash-stat-icon ic-yellow"><i class="notika-icon notika-right-arrow"></i></div>
+            <div class="dash-stat-info"><div class="label">Toplam Giden</div><div class="num">@Model.SentMessageCount</div></div>
+        </a>
+    </div>
+
+    <!-- KİŞİLER + ADMIN ÖZET (yan yana) -->
+    <div class="dash-bottom">
+        <div class="dash-contacts">
+            <div class="dash-contacts-head">
+                <span><i class="notika-icon notika-windows"></i> Mesajlaştığın Kişiler</span>
+            </div>
+            @if (Model.Contacts.Count == 0)
+            {
+                <div class="dash-empty">Henüz kimseyle mesajlaşmadın.</div>
+            }
+            else
+            {
+                @foreach (var contact in Model.Contacts)
+                {
+                    <div class="dash-contact">
+                        <div class="dash-contact-avatar">@(contact.DisplayName?.Substring(0, 1))</div>
+                        <div class="dash-contact-info">
+                            <div class="dash-contact-name">@contact.DisplayName</div>
+                            <div class="dash-contact-email">@contact.Email</div>
+                        </div>
+                        <a href="/Message/ComposeMessage?receiver=@contact.Email" class="dash-contact-btn">Mesaj At</a>
+                    </div>
+                }
+            }
+        </div>
+
+        @if (Model.IsAdminView)
+        {
+            <div class="dash-summary">
+                <h3>Sistem Özeti</h3>
+                <p>Yönetim panelindeki güncel durum.</p>
+                <div class="summary-row"><span>Onay Bekleyen Yorum</span><b>@Model.PendingCommentCount</b></div>
+                <div class="summary-row"><span>Toplam Kullanıcı</span><b>@Model.TotalUsers</b></div>
+                <div class="summary-row"><span>Aktif Kullanıcı</span><b>@Model.ActiveUsers</b></div>
+                <div class="summary-row"><span>Toplam Kategori</span><b>@Model.TotalCategories</b></div>
+            </div>
+        }
+    </div>
+
+</div>

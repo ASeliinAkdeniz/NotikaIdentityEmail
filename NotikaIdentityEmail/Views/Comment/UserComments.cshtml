@@ -1,0 +1,51 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<Comment>
+@{
+    ViewData["Title"] = "Forum";
+    Layout = "~/Views/UserLayout/Index.cshtml";
+}
+
+<div class="forum-wrap">
+
+    <div class="forum-header">
+        <h2><i class="notika-icon notika-chat"></i> Forum</h2>
+        <span>Topluluk yorumları ve paylaşımları</span>
+    </div>
+
+    <!-- Yorum yazma formu -->
+    <div class="forum-compose">
+        @await Html.PartialAsync("CreateComment", "Comment")
+    </div>
+
+    <!-- Yorum akışı -->
+    @if (Model.Count == 0)
+    {
+        <div class="forum-empty">Henüz onaylanmış yorum yok. İlk yorumu sen yaz!</div>
+    }
+    else
+    {
+        @foreach (var item in Model)
+        {
+            <div class="forum-post">
+                <div class="forum-post-avatar">
+                    @if (!string.IsNullOrEmpty(item.AppUser.ImageUrl))
+                    {
+                        <img src="@item.AppUser.ImageUrl" alt="pp" />
+                    }
+                    else
+                    {
+                        <span>@(item.AppUser.Name?.Substring(0, 1))@(item.AppUser.Surname?.Substring(0, 1))</span>
+                    }
+                </div>
+                <div class="forum-post-body">
+                    <div class="forum-post-head">
+                        <span class="forum-author">@item.AppUser.Name @item.AppUser.Surname</span>
+                        <span class="forum-date">@item.CommentDate.ToString("dd MMMM yyyy, HH:mm")</span>
+                    </div>
+                    <div class="forum-content">@item.CommentDetail</div>
+                </div>
+            </div>
+        }
+    }
+
+</div>

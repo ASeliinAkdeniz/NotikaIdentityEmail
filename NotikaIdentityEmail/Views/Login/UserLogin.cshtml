@@ -1,0 +1,55 @@
+﻿@using NotikaIdentityEmail.Models.IdentityModels
+@model UserLoginViewModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giriş Yap</title>
+    <link rel="stylesheet" href="/css/notika-custom.css" />
+    <link rel="stylesheet" href="/notika-master/notika/green-horizotal/css/notika-icon/style.css" />
+</head>
+<body>
+    <div class="auth-page">
+        <div class="auth-card">
+            <div class="auth-icon"><i class="notika-icon notika-support"></i></div>
+            <h2 class="auth-title">POSTIVA</h2>
+            <p class="auth-sub">Hesabına giriş yap</p>
+
+            <form method="post" class="auth-form">
+                <div class="app-field">
+                    <label>Kullanıcı Adı</label>
+                    <input type="text" asp-for="Username" placeholder="Kullanıcı adınız" />
+                </div>
+                <div class="app-field">
+                    <label>Şifre</label>
+                    <input type="password" asp-for="Password" placeholder="••••••••" />
+                </div>
+
+                <div class="auth-forgot">
+                    <a href="/PasswordChange/ForgetPassword">Şifreni mi unuttun?</a>
+                </div>
+
+                <div asp-validation-summary="All" class="auth-error"></div>
+
+                <button type="submit" class="auth-btn">
+                    <i class="notika-icon notika-next"></i> Giriş Yap
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>veya</span></div>
+
+            <a href="/Login/LoginWithGoogle" class="auth-google">
+                <img src="https://www.google.com/favicon.ico" alt="G" /> Google ile Giriş Yap
+            </a>
+
+            <div class="auth-bottom">
+                Hesabın yok mu? <a href="/Register/CreateUser">Kayıt Ol</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
