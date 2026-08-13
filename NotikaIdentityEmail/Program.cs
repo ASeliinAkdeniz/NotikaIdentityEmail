@@ -58,9 +58,7 @@ builder.Services.AddAuthentication(options =>
         options.CallbackPath = "/signin-google";
     });
 
-// ── + YENİ: YETKİLENDİRME (AUTHORIZATION) POLİTİKALARI ─────────────────────
-// Kursun "Policy" kısmı tam olarak burasıydı ve projede HİÇ yoktu.
-builder.Services.AddHttpContextAccessor(); // IstanbulHandler cookie'yi okuyabilsin diye
+builder.Services.AddHttpContextAccessor(); 
 
 builder.Services.AddAuthorization(options =>
 {
