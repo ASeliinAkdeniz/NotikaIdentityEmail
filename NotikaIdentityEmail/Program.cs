@@ -3,8 +3,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.IdentityModel.Tokens;
-using NotikaIdentityEmail.Authorization;   // + eklendi
+using Microsoft.IdentityModel.Tokens; // + eklendi
 using NotikaIdentityEmail.Context;
 using NotikaIdentityEmail.Entities;
 using NotikaIdentityEmail.Models.IdentityModels;
@@ -67,18 +66,8 @@ builder.Services.AddAuthorization(options =>
 {
     // 1) Rol tabanlı politika: sadece Admin rolündekiler geçer.
     options.AddPolicy("AdminPolicy", policy => policy.RequireRole("Admin"));
-
-    // 2) Claim tabanlı basit politika (framework'ün hazır yolu).
-    options.AddPolicy("IstanbulClaim", policy => policy.RequireClaim("City", "İstanbul"));
-
-    // 3) Özel (custom) requirement + handler ile politika.
-    //    Senin CategoryController'daki elle yazılmış kontrolün doğru hali.
-    options.AddPolicy("IstanbulOnly", policy =>
-        policy.Requirements.Add(new IstanbulRequirement("İstanbul")));
+   
 });
-
-// Custom handler'ı DI'a kaydet (yoksa IstanbulOnly politikası çalışmaz).
-builder.Services.AddScoped<Microsoft.AspNetCore.Authorization.IAuthorizationHandler, IstanbulHandler>();
 
 builder.Services.AddControllersWithViews(options =>
 {
